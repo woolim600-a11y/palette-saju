@@ -64,7 +64,7 @@
         if (q.get('date')) setVal(d.querySelector('#in-date'), q.get('date'));
         await sleep(160);
         if (q.get('cal') === 'lunar') {
-          click(d.querySelector('#seg-cal button[data-cal="lunar"]'));
+          click(d.querySelector('.date-row .seg button[data-cal="lunar"]'));
           await sleep(220);
           if (q.get('leap') === '1') { click(d.querySelector('.seg-leap button[data-leap="1"]')); await sleep(180); }
         }
