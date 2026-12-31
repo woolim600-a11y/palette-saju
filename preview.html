@@ -25,6 +25,12 @@
 
   f.addEventListener('load', function () {
     var d = f.contentDocument;
+    try {
+      // 스크린샷에 iframe 스크롤바가 찍히지 않도록 검수용으로만 숨김
+      var st = d.createElement('style');
+      st.textContent = 'html::-webkit-scrollbar{display:none;width:0;height:0} html{scrollbar-width:none}';
+      d.head.appendChild(st);
+    } catch (e) {}
     var click = function (el) { if (el) el.click(); };
     var setVal = function (el, v) { if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
     var scenario = q.get('auto') || '';
