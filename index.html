@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>별자리 운명서 — 사주팔자 · 자미두수 12궁</title>
+  <meta name="description" content="사주팔자와 자미두수 12궁·14주성으로 타고난 결을 읽고 2027년 흐름이 바뀌는 시기를 짚어주는 무료 운세 웹앱. 생년월일은 기기 안에서만 계산되며 서버에 저장되지 않아요.">
+  <meta name="theme-color" content="#060d1f">
+  <meta property="og:title" content="별자리 운명서 — 사주팔자 · 자미두수 12궁">
+  <meta property="og:description" content="위로 대신, 흐름이 바뀌는 시기를 짚어줄게. 사주 8자와 자미두수 12궁 명반을 무료로 확인해 보세요.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <!-- ───────────── 홈 ───────────── -->
+  <main id="screen-home" class="screen is-active" aria-label="별자리 운명서 홈">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>별자리 운명서</span><small>by 에디터 수아</small></div>
+      <span class="chip chip-gold">2027 신년 운세</span>
+    </header>
+
+    <section class="hero">
+      <div class="burst" aria-hidden="true"></div>
+      <div class="hanmun-vertical" aria-hidden="true">命由己造 相由心生</div>
+      <p class="hero-eyebrow">사주팔자 · 자미두수 12궁</p>
+      <h1 class="hero-title">운명은 별처럼,<br>읽을 수 있어요.</h1>
+      <p class="hero-sub">태어난 날의 결을 사주팔자로,<br class="only-mobile"> 타고난 별자리를 자미두수 12궁으로.<br>위로 대신, 흐름이 바뀌는 시기를 짚어드려요.</p>
+    </section>
+
+    <section class="cards" aria-label="운세 선택">
+      <button class="core-card" id="card-saju" type="button">
+        <span class="core-card-top"><span class="core-icon">☾</span><span class="core-tag">사주팔자 · 오행 · 대운</span></span>
+        <strong class="core-title">사주 총운·연애</strong>
+        <span class="core-hook">위로 대신, 흐름이 바뀌는 시기를 짚어줄게</span>
+        <span class="core-go">내 사주 보기 <i>→</i></span>
+      </button>
+      <button class="core-card core-card-gold" id="card-ziwei" type="button">
+        <span class="core-card-top"><span class="core-icon">✧</span><span class="core-tag">자미두수 · 12궁 · 14주성</span></span>
+        <strong class="core-title">자미두수 12궁</strong>
+        <span class="core-hook">12궁과 14주성으로 향후 10년의 지도를 그려줄게</span>
+        <span class="core-go">내 명반 보기 <i>→</i></span>
+      </button>
+    </section>
+
+    <div class="badge-row">
+      <span class="badge badge-gold">✦ 2027 신년 운세</span>
+      <span class="badge">궁합 · 준비 중</span>
+    </div>
+
+    <section class="trust">
+      <p class="trust-line"><span class="dot-lock" aria-hidden="true">◦</span> 입력한 생년월일은 <b>기기 안에서만 계산</b>되며 서버에 저장되지 않아요.</p>
+      <p class="trust-note">재미로 보는 운세·명리 참고 콘텐츠입니다. 중요한 결정의 근거로 삼지 마세요.</p>
+    </section>
+
+    <footer class="foot">
+      <span>별자리 운명서</span><span>·</span><span>사주팔자 &amp; 자미두수 12궁</span>
+    </footer>
+  </main>
+
+  <!-- ───────────── 입력 스텝 ───────────── -->
+  <main id="screen-step" class="screen" aria-label="생년월일 입력">
+    <div class="step-top">
+      <button class="round-btn" id="btn-back" type="button" aria-label="이전">‹</button>
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+      <span class="step-count" id="step-count">1 / 5</span>
+    </div>
+    <div class="step-body">
+      <p class="step-eyebrow" id="step-eyebrow"></p>
+      <h2 class="step-title" id="step-title"></h2>
+      <p class="step-hint" id="step-hint"></p>
+      <div class="step-control" id="step-control"></div>
+      <p class="step-error" id="step-error" role="alert"></p>
+    </div>
+    <div class="step-foot">
+      <button class="btn-ghost" id="btn-prev" type="button">이전</button>
+      <button class="btn-primary" id="btn-next" type="button">응, 입력했어!</button>
+    </div>
+  </main>
+
+  <!-- ───────────── 계산 중 ───────────── -->
+  <main id="screen-loading" class="screen" aria-label="계산 중">
+    <div class="loading-wrap">
+      <div class="loading-star" aria-hidden="true">✦</div>
+      <p class="loading-title">별을 읽는 중…</p>
+      <p class="loading-sub" id="loading-sub">사주팔자 여덟 글자를 세우고 있어요</p>
+    </div>
+  </main>
+
+  <!-- ───────────── 결과 ───────────── -->
+  <main id="screen-result" class="screen" aria-label="운명서 결과">
+    <header class="topbar topbar-result">
+      <div class="brand"><span class="brand-mark">✦</span><span>별자리 운명서</span></div>
+      <button class="chip chip-btn" id="btn-restart" type="button">다시 보기</button>
+    </header>
+    <nav class="result-nav" id="result-nav" aria-label="결과 목차">
+      <a href="#sec-summary" class="is-on">요약</a>
+      <a href="#sec-saju">사주팔자</a>
+      <a href="#sec-ziwei">자미두수 12궁</a>
+      <a href="#sec-report">심화 리포트</a>
+      <a href="#sec-share">공유</a>
+    </nav>
+    <div id="result-body"></div>
+  </main>
+
+  <!-- ───────────── 궁 상세 시트 ───────────── -->
+  <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="궁 상세">
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet-panel" role="document">
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">이 운세 앱은 자바스크립트로 기기 안에서 계산됩니다. 자바스크립트를 허용해 주세요.</p></noscript>
+
+  <script src="assets/js/vendor/iztro.min.js"></script>
+  <script src="assets/js/vendor/lunar.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/interp.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
