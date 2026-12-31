@@ -20,7 +20,7 @@
   var f = document.getElementById('frame');
   f.width = w; f.height = h; f.style.width = w + 'px'; f.style.height = h + 'px';
   f.setAttribute('scrolling', 'no');
-  f.src = 'index.html';
+  f.src = 'index.html?_=' + Date.now();
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var ready = function () { document.title = 'ready'; };
 
