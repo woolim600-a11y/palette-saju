@@ -599,15 +599,13 @@
     return '<div class="cta-card">' +
       '<p class="cta-kicker">PREMIUM REPORT</p>' +
       '<h3 class="cta-title">잠긴 흐름을 끝까지 열어보고 싶다면</h3>' +
-      '<p class="cta-desc">지금 바로 구매할 수 있는 실제 상품은 그로블의 「2027 신년 사주 화투패」예요. 6장의 화투패를 한 장씩 열며 2027년의 흐름을 읽는 인터랙티브 리포트입니다. 아래 두 심화 리포트는 오픈 준비 중이에요.</p>' +
-      '<a class="prod-main" href="https://www.groble.im/products/kvJaFx" target="_blank" rel="noopener noreferrer">' +
-      '<span class="pm-info"><b>2027 신년 사주 화투패 · 6장 개봉 인터랙티브</b><small>그로블에서 판매 중 · 6장 개봉형 사주 리포트</small><span class="pm-go">그로블에서 보기 →</span></span>' +
-      '<span class="pm-price">3,000원</span></a>' +
+      '<p class="cta-desc">방금 본 내 명반을 옆에 두고 한 쪽씩 대조하며 읽는 <b>「별자리 운명서 — 2027 사주 &amp; 자미두수 12궁 심화 해석북」</b>이 그로블에서 판매 중이에요. 일간 10종 총운, 12궁·14주성 해석 사전, 사화(祿·權·科·忌), 2027 월별 워크시트, 향후 10년 대한 로드맵까지 A4 PDF 24쪽에 담았어요.</p>' +
+      '<a class="prod-main" href="https://www.groble.im/products/s5VQ9R" target="_blank" rel="noopener noreferrer">' +
+      '<span class="pm-info"><b>별자리 운명서 · 2027 심화 해석북</b><small>방금 본 내 명반으로 바로 대조하는 2027 심화 해석북 · A4 PDF 24쪽</small><span class="pm-go">그로블에서 보기 →</span></span>' +
+      '<span class="pm-price">7,900원</span></a>' +
       '<div class="prod-soon"><span><b>한입사주 라이트 리포트</b><small>3파트 요약 · 오픈 준비 중</small></span>' +
       '<span class="soon-right"><span class="soon-price">1,900원</span><span class="soon-badge">준비 중</span></span></div>' +
-      '<div class="prod-soon"><span><b>자미두수 10년 심화 리포트</b><small>대한 상세 · 월별 흐름 · 연애 전환 시기 · 오픈 준비 중</small></span>' +
-      '<span class="soon-right"><span class="soon-price">9,900원</span><span class="soon-badge">준비 중</span></span></div>' +
-      '<p class="cta-note">※ 결제는 그로블 페이지에서 안전하게 이뤄지며, 이 페이지는 생년월일을 서버로 보내지 않아요. 심화 리포트 두 종은 상품이 열리면 이 자리에서 바로 연결돼요.</p>' +
+      '<p class="cta-note">※ 결제는 그로블 페이지에서 안전하게 이뤄지며, 이 페이지는 생년월일을 서버로 보내지 않아요. 한입사주 라이트 리포트는 상품이 열리면 이 자리에서 바로 연결돼요.</p>' +
       '</div>';
   }
 
