@@ -71,7 +71,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* ───────────── 홈 ───────────── */
 .hero { position: relative; max-width: 1120px; margin: 0 auto; padding: 56px 22px 30px; text-align: center; overflow: visible; }
 .burst {
-  position: absolute; left: 50%; top: -110px; width: min(760px, 140vw); height: 460px;
+  position: absolute; left: 50%; top: -110px; width: min(760px, 100vw); height: 460px;
   transform: translateX(-50%); pointer-events: none; z-index: 0;
   background:
     radial-gradient(circle at 50% 24%, rgba(255, 240, 198, .95) 0%, rgba(232, 200, 130, .55) 2%, rgba(217, 180, 102, .16) 8%, rgba(217, 180, 102, 0) 26%),
