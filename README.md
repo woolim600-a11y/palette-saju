@@ -29,5 +29,9 @@
 - 입력한 생년월일은 기기 안에서만 계산되며 서버에 저장되지 않습니다.
 - 가짜 결제 폼·허위 리뷰·허위 할인은 넣지 않았습니다.
 
+## 화면 크기 미리보기 (검수용)
+Pages에 함께 올라가는 `preview.html`은 앱을 지정한 크기의 iframe에 띄워 스크린샷을 찍는 검수용 하네스입니다.
+예: `preview.html?w=390&h=844&auto=result&gender=F&date=1995.05.14&hour=6&theme=2027&scroll=%23sec-ziwei`
+
 ## 로컬 확인
 `python3 -m http.server 8000` 후 브라우저에서 `http://localhost:8000/` 를 엽니다. (계산 라이브러리가 모두 로컬 번들이라 인터넷 없이도 계산됩니다. 웹폰트만 Google Fonts를 사용하며, 막혀도 시스템 서체로 표시됩니다.)

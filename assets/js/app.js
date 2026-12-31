@@ -2,6 +2,11 @@
 (function () {
   'use strict';
 
+  // 콘솔 에러 점검용 수집기 (화면에는 쓰지 않음)
+  window.__errs = window.__errs || [];
+  window.addEventListener('error', function (e) { window.__errs.push(String(e.message || e.error || 'error')); });
+  window.addEventListener('unhandledrejection', function (e) { window.__errs.push('rejection: ' + String(e.reason)); });
+
   var DATA = window.MYUNGI_DATA;
   var E = window.SajuEngine;
   var I = window.MYUNGI_INTERP;

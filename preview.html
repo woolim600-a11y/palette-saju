@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별자리 운명서 · 화면 크기 미리보기</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1a1d24; }
+  #frame { border: 0; display: block; background: #060d1f; }
+</style>
+</head>
+<body>
+<!-- 개발·검수용 하네스: 앱을 지정한 화면 크기(390×844, 1440×900 등)의 iframe에 띄워 스크린샷을 찍는다.
+     예) preview.html?w=390&h=844&auto=result&gender=F&date=1995.05.14&hour=6&theme=2027&scroll=%23sec-ziwei -->
+<iframe id="frame" title="별자리 운명서 미리보기"></iframe>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = +(q.get('w') || 390), h = +(q.get('h') || 844);
+  var f = document.getElementById('frame');
+  f.width = w; f.height = h; f.style.width = w + 'px'; f.style.height = h + 'px';
+  f.src = 'index.html';
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  f.addEventListener('load', function () {
+    var d = f.contentDocument, win = f.contentWindow;
+    var click = function (el) { if (el) el.click(); };
+    var setVal = function (el, v) { if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+    var scenario = q.get('auto') || '';
+    (async function () {
+      try {
+        await sleep(350);
+        if (scenario) {
+          var mode = q.get('mode') || 'saju';
+          click(d.querySelector(mode === 'ziwei' ? '#card-ziwei' : '#card-saju'));
+          await sleep(280);
+          if (scenario === 'name') { document.title = 'ready'; return; }
+          if (q.get('name')) { setVal(d.querySelector('#in-name'), q.get('name')); await sleep(90); }
+          click(d.querySelector('#btn-next')); await sleep(240);
+          if (scenario === 'gender') { document.title = 'ready'; return; }
+          if (q.get('gender')) {
+            var g = Array.prototype.slice.call(d.querySelectorAll('.opt-btn')).filter(function (b) { return b.textContent.indexOf(q.get('gender') === 'M' ? '남성' : '여성') >= 0; })[0];
+            click(g); await sleep(110);
+          }
+          click(d.querySelector('#btn-next')); await sleep(260);
+          if (scenario === 'birth') { document.title = 'ready'; return; }
+          if (q.get('date')) { setVal(d.querySelector('#in-date'), q.get('date')); await sleep(180); }
+          if (q.get('cal') === 'lunar') {
+            click(d.querySelector('#seg-cal button[data-cal="lunar"]')); await sleep(200);
+            if (q.get('leap') === '1') { click(d.querySelector('.seg-leap button[data-leap="1"]')); await sleep(150); }
+          }
+          if (q.get('hour') === 'unknown') click(d.querySelector('.hour-unknown'));
+          else if (q.get('hour') || q.get('hour') === '0') click(d.querySelectorAll('.hour-btn')[+q.get('hour')]);
+          await sleep(120);
+          if (scenario === 'hour') { click(d.querySelector('#btn-next')); await sleep(240); document.title = 'ready'; return; }
+          click(d.querySelector('#btn-next')); await sleep(260);
+          if (scenario === 'theme') { document.title = 'ready'; return; }
+          var map = { '2027': 0, 'love': 1, 'money': 2, 'work': 3 };
+          var tb = d.querySelectorAll('.theme-btn');
+          click(tb[map[q.get('theme') || '2027'] || 0]); await sleep(140);
+          if (scenario === 'theme-sel') { document.title = 'ready'; return; }
+          click(d.querySelector('#btn-next'));
+          await sleep(2600);
+          var sel = q.get('scroll');
+          if (sel) { var t = d.querySelector(sel); if (t) t.scrollIntoView({ block: 'start' }); await sleep(600); }
+          if (q.get('sheet')) { click(d.querySelector('.zw-cell[data-idx="' + q.get('sheet') + '"]')); await sleep(600); }
+        }
+      } catch (e) {
+        document.title = 'error: ' + (e && e.message ? e.message : e);
+        return;
+      }
+      document.title = 'ready';
+    })();
+  });
+})();
+</script>
+</body>
+</html>
