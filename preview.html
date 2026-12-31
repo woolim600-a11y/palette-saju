@@ -19,6 +19,7 @@
   var w = +(q.get('w') || 390), h = +(q.get('h') || 844);
   var f = document.getElementById('frame');
   f.width = w; f.height = h; f.style.width = w + 'px'; f.style.height = h + 'px';
+  f.setAttribute('scrolling', 'no');
   f.src = 'index.html';
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var ready = function () { document.title = 'ready'; };
