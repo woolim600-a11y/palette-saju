@@ -227,11 +227,14 @@
     }
     var hintEl = $('#convert-hint');
     if (hintEl) {
-      hintEl.textContent = hint;
+      hintEl.textContent = isErr ? err : hint;
       hintEl.classList.toggle('is-error', isErr);
-      if (isErr) hintEl.textContent = '';
     }
-    if (showError) $('#step-error').textContent = err;
+    var errEl = $('#step-error');
+    if (errEl) {
+      if (showError) errEl.textContent = err;
+      else if (!err || !isErr) errEl.textContent = '';
+    }
     return { ok: !err && !!p, error: err, parsed: p };
   }
 
@@ -611,10 +614,7 @@
   function renderResult() {
     var r = S.result, v = S.view, z = r.ziwei, sj = v.saju, zw = v.ziwei, info = zw.info;
     var name = r.input.name ? esc(r.input.name) + '님' : '당신';
-    var hourLine = r.input.timeKnown
-      ? r.input.hourName + ' (' + r.saju.pillars[3].ganzhiH + '시)'
-      : '시간 모름 · 오시 기준 참고';
-    var timeChip = r.input.timeKnown ? hourLine : '시간 모름';
+    var timeChip = r.input.timeKnown ? r.input.hourName + '(' + r.saju.pillars[3].ganzhiH + '시)' : '시간 모름 · 오시 기준 참고';
     var meta = [
       '<span class="meta-chip gold">' + r.solarText + '</span>',
       '<span class="meta-chip">' + r.lunarText + (r.lunar.isLeap ? ' (윤달)' : '') + '</span>',
@@ -673,12 +673,12 @@
       '<div class="card"><div class="zw-grid">' + cells + center + '</div>' +
       '<div class="zw-legend"><span><b class="lg-soul">■</b> 명궁 (타고난 나)</span>' +
       '<span><b class="lg-theme">■</b> 관심 테마 궁 · ' + esc(I.palaceLabel(v.themePalaceName)) + '</span>' +
-      '<span>✦신궁 = 신궁(身宮)</span><span>숫자 = 대한 나이 구간</span>' +
+      '<span>✦ 신궁(身宮) = 몸의 별이 앉은 궁</span><span>숫자 = 대한 나이 구간</span>' +
       '<span>록·권·과·기 = 생년 사화(四化)</span></div></div>' +
       '<div class="y2027"><div class="y-title"><span>2027 정미년 자미두수 흐름</span><span class="y-tag">유년 명궁 ' + esc(I.palaceLabel(zw.z2027.hostPalace || '')) + '</span></div>' +
       '<p>' + esc(zw.z2027.text) + '</p></div>' +
       '<div class="sec-head" style="margin-top:24px"><h3 class="sec-title" style="font-size:19px">지금 열어드린 두 궁<small>무료 해석</small></h3></div>' +
-      '<p class="sec-desc">‘' + esc(v.theme.label) + '’ 테마를 골라서 ' + esc(I.palaceLabel(v.themePalaceName)) + '을(를) 먼저 열었어요. 명궁은 누구나 무료로 열려요.</p>' +
+      '<p class="sec-desc">‘' + esc(v.theme.label) + '’ 테마를 골라서 ' + esc(I.palaceLabel(v.themePalaceName)) + '을 먼저 열었어요. 명궁은 누구나 무료로 열려요.</p>' +
       '<div class="reading-grid">' + readingCardHTML(zw.soul, false) + readingCardHTML(zw.theme, true) + '</div>' +
       '</section>';
 

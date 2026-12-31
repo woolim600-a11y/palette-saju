@@ -168,7 +168,7 @@
           var host = null;
           z.palaces.forEach(function (p) { if (p.index === m.palaceIndex) host = p; });
           var stars = host && host.majorStars.length ? host.majorStars.map(function (s) { return s.name; }).join('·') : '주성 없음';
-          var text = m.month + '월 ' + m.heavenlyStem + m.earthlyBranch + ' — 월명궁 ' + palaceLabel(m.hostPalaceName) + '(' + stars + '). ' +
+          var text = '월명궁 ' + palaceLabel(m.hostPalaceName) + '(' + stars + '). ' +
             (DATA.YEARLY_PALACE_LINE[m.hostPalaceName] || '') +
             ' 월 사화는 ' + (m.mutagen[0] || '') + ' 록·' + (m.mutagen[1] || '') + ' 권·' + (m.mutagen[2] || '') + ' 과·' + (m.mutagen[3] || '') + ' 기.';
           months.push({ month: m.month, ganzhi: m.heavenlyStem + m.earthlyBranch, palace: m.hostPalaceName, stars: stars, mutagen: m.mutagen, text: text });
@@ -187,7 +187,7 @@
           else if (spouseStars.indexOf(m.mutagen[2]) >= 0) { hit = true; why = m.mutagen[2] + ' 과가 부처궁 주성에 걸리는 달'; }
           if (hit) {
             var item = months[i];
-            love.push({ month: m.month, ganzhi: m.heavenlyStem + m.earthlyBranch, why: why, text: m.month + '월 ' + m.heavenlyStem + m.earthlyBranch + ' — ' + why + '. ' + (item ? item.text : '') });
+            love.push({ month: m.month, ganzhi: m.heavenlyStem + m.earthlyBranch, why: why, text: why + '. ' + (item ? item.text : '') });
           }
         });
       }
@@ -198,8 +198,8 @@
         var st = host && host.majorStars.length ? host.majorStars.map(function (s) { return s.name + '(' + brightOf(s.brightness).label + ')'; }).join('·') : '무주성';
         var kw = host && host.majorStars.length ? host.majorStars.map(function (s) { return starKeyword(s.name).split('·')[0]; }).join('·') : '대궁';
         var isCur = d.yearRange[0] <= 2027 && 2027 <= d.yearRange[1];
-        var text = d.ageRange[0] + '–' + d.ageRange[1] + '세 (' + d.yearRange[0] + '–' + d.yearRange[1] + ') · ' + palaceLabel(d.palaceName) + ' ' + d.heavenlyStem + d.earthlyBranch + ' 대운. ' +
-          '주성 ' + st + ' — ' + kw + '의 결. ' + (DATA.YEARLY_PALACE_LINE[d.palaceName] || '') +
+        var text = palaceLabel(d.palaceName) + ' ' + d.heavenlyStem + d.earthlyBranch + ' 대운 · 주성 ' + st + ' — ' + kw + '의 결. ' +
+          (DATA.YEARLY_PALACE_LINE[d.palaceName] || '') +
           ' 대한 사화는 ' + (d.mutagen || []).join('·') + '.';
         return { ageRange: d.ageRange, yearRange: d.yearRange, palaceName: d.palaceName, ganzhi: d.heavenlyStem + d.earthlyBranch, mutagen: d.mutagen, isCurrent: isCur, text: text };
       });
